@@ -735,8 +735,8 @@ app.use((req, res, next) => {
  * the /pm rewrite so it sees the canonical path.
  *
  * PUBLIC_API_PATHS is deliberately tiny and each entry has a named reason:
- *   /api/status — four things outside this app poll it for liveness (watchdog-atung.sh,
- *     watchdog-chusmbp.sh, ~/watchdog.sh, and the claims-ledger aipm-status claim). It
+ *   /api/status — things outside this app poll it (the ATung watchdog and audit, kept in
+ *     a private ops repo, and the claims-ledger aipm-status claim). It
  *     returns provider names, cooldown flags and row COUNTS — no project content.
  * /health stays open too, but it never reaches here: it is not under /api.
  */

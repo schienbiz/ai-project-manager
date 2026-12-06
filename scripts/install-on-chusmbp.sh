@@ -11,12 +11,13 @@ launchctl unload ~/Library/LaunchAgents/com.chusmbp.caffeinate.plist 2>/dev/null
 launchctl load ~/Library/LaunchAgents/com.chusmbp.caffeinate.plist
 echo "caffeinate loaded — chusMBp will no longer sleep"
 
-echo "=== Updating chusMBp watchdog ==="
-cp "$SCRIPTS/watchdog-chusmbp.sh" ~/watchdog.sh
-chmod +x ~/watchdog.sh
-# Trigger watchdog immediately to write first heartbeat
+echo "=== chusMBp watchdog ==="
+# The watchdog is no longer copied from this repo: it lives in the private ops-scripts
+# repo and is deployed from ATung with deploy-chusmbp-watchdog.sh. Copying the old
+# mirror here would overwrite the running watchdog with a one-line stub.
+# Trigger the deployed watchdog once to write the first heartbeat.
 bash ~/watchdog.sh
-echo "Watchdog updated and triggered"
+echo "Watchdog triggered (deploy updates from ops-scripts, not from here)"
 
 echo "=== Reloading all LaunchAgents ==="
 for label in com.ai-project-manager.dev com.ai-learning-tool.dev com.marketing-assistant.dev \
